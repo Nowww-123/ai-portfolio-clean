@@ -54,7 +54,7 @@ test('home renders only retained employment and project content', () => {
 })
 
 test('deleted project route is unavailable', () => {
-  assert.match(renderPage('/#/works/ai-mv-workflow'), /Project not found\./)
+  assert.match(renderPage('/#/works/ai-mv-workflow'), /Project not found/)
 })
 
 test('retained detail navigation excludes the removed section', () => {
@@ -272,7 +272,7 @@ Expected: no horizontal overflow or overlapping content; the portrait, titles, c
   'http://127.0.0.1:5173/#/works/huiyou-notes'
 ```
 
-Open `http://127.0.0.1:5173/#/works/ai-mv-workflow` and confirm it renders `Project not found.`. On `huiyou-notes`, confirm previous and next navigation labels reference retained projects only.
+Open `http://127.0.0.1:5173/#/works/ai-mv-workflow` and confirm it renders `Project not found`. On `huiyou-notes`, confirm previous and next navigation labels reference retained projects only.
 
 - [ ] **Step 5: Inspect screenshots and repair only demonstrated regressions**
 

@@ -60,7 +60,6 @@ export default function DetailPage({
           <a href="#works" onClick={onHome}>AI 视频</a>
           <a href="#vibe" onClick={onHome}>Vibe Coding</a>
           <a href="#planning" onClick={onHome}>产品策划</a>
-          <a href="#events" onClick={onHome}>内容与活动</a>
         </div>
 
         <a className="nav-link" href="#contact" onClick={onHome}>

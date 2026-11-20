@@ -101,7 +101,7 @@ test('home renders only retained employment and project content', async () => {
 })
 
 test('deleted project route is unavailable', async () => {
-  assert.match(await renderPage('/#/works/ai-mv-workflow'), /Project not found\./)
+  assert.match(await renderPage('/#/works/ai-mv-workflow'), /Project not found/)
 })
 
 test('retained detail navigation excludes the removed section', async () => {

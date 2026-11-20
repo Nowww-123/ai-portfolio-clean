@@ -279,43 +279,10 @@ export const AI_VIDEOS: Work[] = [
 
 export const VIBE_CODING: Work[] = [
   {
-    slug: 'ai-mv-workflow',
-    part: '02',
-    partLabel: 'VIBE CODING',
-    index: '01 / 02',
-    title: '网易云 AI MV视频生产工作流',
-    subtitle: 'MUSIC ANALYSIS TO VIDEO EXPORT',
-    accent: '#38c8ff',
-    description:
-      '以画风为模版维度，将音乐分析、Prompt工程、分镜生产与合成导出整合为一套完整的AI MV生产工作流后台系统。',
-    tags: ['AI Product', 'Workflow', 'Prototype'],
-    poster: 'https://dulicharen.cn/huiyouweb/media/ai-mv/workflow-cover.webp',
-    storyHeading: '项目背景',
-    intro:
-      '这是一个 AI 视频画风拓展项目，属于网易云音乐"歌曲 + AI 生成 MV"沉浸式视频流产品的前期探索与内容生产环节。短视频已成为音乐消费的重要入口，但传统 MV 制作成本高，大量优质音乐缺乏配套视觉内容。项目以"画风"为核心维度，用 AI 为歌曲生成风格化 MV，让"每首歌都有 MV"成为可能。',
-    sections: [
-      {
-        heading: '项目目标',
-        body:
-          '新歌 AI MV 模版覆盖率达到 80% 以上；同一首歌在视频流场景下的红心转化，较传统播放页提升 20%+。',
-      },
-      {
-        heading: '项目成果',
-        body:
-          '制定并拓展 8—10 种音乐 MV 画风模版，完善端到端生产工作流，提高新歌 MV 的内容供给效率。',
-      },
-    ],
-    duration: '2026',
-    roles: ['流程沉淀', 'Vibecoding', '需求分析'],
-    tools: ['Codex', 'AI Product', 'Workflow'],
-    gallery: [],
-    file: { href: '/demos/ai-music-video-workflow.html', type: 'PROTOTYPE' },
-  },
-  {
     slug: 'huiyou-notes',
     part: '02',
     partLabel: 'VIBE CODING',
-    index: '02 / 02',
+    index: '01 / 02',
     title: '《洄游笔记》',
     subtitle: 'MAP-BASED TRAVEL MEMORY',
     accent: '#6be7d5',
@@ -348,7 +315,7 @@ export const VIBE_CODING: Work[] = [
     slug: 'filmspectrum',
     part: '02',
     partLabel: 'VIBE CODING',
-    index: '03 / 02',
+    index: '02 / 02',
     title: '《影谱》',
     subtitle: 'AI-POWERED FILM CREATION PLATFORM',
     accent: '#d4a574',
@@ -463,101 +430,9 @@ export const PRODUCT_DOCS: Work[] = [
   },
 ]
 
-export const CONTENT_EVENTS: Work[] = [
-  {
-    slug: 'medeo-new-year-growth',
-    part: '04',
-    partLabel: 'CONTENT & CAMPAIGN',
-    index: '01 / 04',
-    title: '开拍鹅 · 马年新春"分享裂变"活动',
-    subtitle: 'SOCIAL GROWTH CAMPAIGN',
-    accent: '#f45454',
-    description:
-      '围绕一键生成春节拜年视频，设计朋友圈、大群、小红书与评选联动的14天裂变活动。',
-    tags: ['Growth', 'Campaign', 'Social'],
-    poster: 'https://dulicharen.cn/huiyouweb/media/activity/medeo-new-year/01.webp',
-    storyHeading: '项目介绍',
-    intro:
-      '围绕Medeo一键生成春节拜年视频的功能，设计朋友圈、大群、小红书与最佳拜年视频评选联动的14天裂变活动。负责策略策划、活动运营与传播文案。',
-    sections: [
-      {
-        heading: '活动内容',
-        body:
-          '朋友圈集赞挑战赛 × 大群扩散计划 × 小红书种草挑战 × 最佳拜年视频评选，14天完成从策划到长效运营的完整闭环。',
-      },
-    ],
-    duration: '14天',
-    roles: ['策略策划', '活动运营', '传播文案'],
-    tools: ['朋友圈', '社群', '小红书'],
-    gallery: [
-      { src: 'https://dulicharen.cn/huiyouweb/media/activity/medeo-new-year/01.webp', caption: '马年新春裂变活动方案视觉材料' },
-    ],
-  },
-  {
-    slug: 'qinling-postcard',
-    part: '04',
-    partLabel: 'CONTENT & CAMPAIGN',
-    index: '02 / 04',
-    title: '秦岭文创明信片互换',
-    subtitle: 'CULTURAL PRODUCT CAMPAIGN',
-    accent: '#83b08a',
-    description:
-      '让秦岭文化从单向展示走向用户参与式传播，以文创流转带动UGC内容回流。',
-    tags: ['Culture', 'UGC', 'Brand'],
-    poster: 'https://dulicharen.cn/huiyouweb/media/activity/qinling/01.webp',
-    storyHeading: '项目概述',
-    intro:
-      '以"走读秦岭"社科普及项目为母体，通过明信片、徽章、透卡等文创产品的社交化推广，让秦岭文化从"单向展示"走向"用户参与式传播"，实现从"被看见 → 被记住 → 被热爱"的品牌心智沉淀。',
-    sections: [
-      {
-        heading: '产品推广策略',
-        body:
-          '明信片：用于书写寄友、藏书票与手帐装饰，通过实物流转与UGC内容回流，配套"寄给秦岭的明信片"征集活动。徽章与透卡：用于日常穿搭和包包装饰，通过小红书打卡互动引导传播，并配套话题晒图抽奖。',
-      },
-    ],
-    duration: '2025',
-    roles: ['项目负责人', '文创传播', '活动策划'],
-    tools: ['明信片', '徽章', '透卡'],
-    gallery: [
-      { src: 'https://dulicharen.cn/huiyouweb/media/activity/qinling/01.webp', caption: '秦岭文创活动材料一' },
-      { src: 'https://dulicharen.cn/huiyouweb/media/activity/qinling/02.webp', caption: '秦岭文创活动材料二' },
-    ],
-  },
-  {
-    slug: 'content-operations',
-    part: '04',
-    partLabel: 'CONTENT & CAMPAIGN',
-    index: '03 / 04',
-    title: '内容运营与输出',
-    subtitle: 'CONTENT OPERATIONS',
-    accent: '#71a9ff',
-    description:
-      '负责Medeo官号、动漫IP向国内外账号、探店打卡等多类型矩阵号的内容策划与运营。',
-    tags: ['Content', 'AIGC', 'Operations'],
-    poster: 'https://dulicharen.cn/huiyouweb/media/media-work/content-profile.webp',
-    storyHeading: '账号案例：梦想视图',
-    intro:
-      '面向年轻泛二次元与影视游戏爱好者的AI互动内容账号，以"热门IP × 星座测试 × 沉浸式选择"为核心内容模式。通过AI生成的剧情场景、角色互动和投票式叙事，满足用户的代入感、娱乐性与社交分享需求。',
-    sections: [
-      {
-        heading: '工作内容',
-        body:
-          '负责账号内容策划与运营，包括热点IP选题、星座互动模版设计、AI视频生成及图文包装；围绕《哈利·波特》《鬼灭之刃》等热门内容打造系列化账号矩阵，并通过标题、封面、互动机制和数据复盘持续优化内容曝光、互动与转化。',
-      },
-    ],
-    duration: '2025—2026',
-    roles: ['选题策划', '视频产出', '账号运营'],
-    tools: ['小红书', 'Medeo', '数据复盘'],
-    gallery: [
-      { src: 'https://dulicharen.cn/huiyouweb/media/media-work/content-profile.webp', caption: '梦想视图账号主页' },
-      { src: 'https://dulicharen.cn/huiyouweb/media/media-work/content-grid.webp', caption: '梦想视图内容矩阵' },
-    ],
-  },
-]
-
 const assetUrl = (url: string) => url.startsWith('/') ? `${import.meta.env.BASE_URL}${url.slice(1)}` : url
 
-export const ALL_DETAIL_WORKS: Work[] = [...AI_VIDEOS, ...VIBE_CODING, ...PRODUCT_DOCS, ...CONTENT_EVENTS]
+export const ALL_DETAIL_WORKS: Work[] = [...AI_VIDEOS, ...VIBE_CODING, ...PRODUCT_DOCS]
 for (const work of ALL_DETAIL_WORKS) {
   work.poster = assetUrl(work.poster)
   if (work.video) work.video = assetUrl(work.video)

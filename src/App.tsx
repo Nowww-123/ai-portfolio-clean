@@ -7,7 +7,6 @@ import {
   AI_VIDEOS,
   VIBE_CODING,
   PRODUCT_DOCS,
-  CONTENT_EVENTS,
   type Work,
 } from './works'
 
@@ -176,7 +175,6 @@ function Portfolio() {
             <a href="#works">AI 视频</a>
             <a href="#vibe">Vibe Coding</a>
             <a href="#planning">产品策划</a>
-            <a href="#events">内容与活动</a>
           </div>
 
           <a className="nav-link" href="#contact">
@@ -261,23 +259,6 @@ function Portfolio() {
           <article className="experience-item">
             <span className="item-number">01</span>
             <div className="experience-main">
-              <p className="item-category">NETEASE · AI PRODUCT OPERATIONS</p>
-              <h3>网易 · 产品运营（AI 方向）</h3>
-              <p>
-                负责 AI MV 内容供给与社区运营，参与需求梳理、模版设计及产品迭代。
-              </p>
-              <div className="tag-list">
-                <span>AI MV</span>
-                <span>社区运营</span>
-                <span>产品迭代</span>
-              </div>
-            </div>
-            <span className="item-arrow">↗</span>
-          </article>
-
-          <article className="experience-item">
-            <span className="item-number">02</span>
-            <div className="experience-main">
               <p className="item-category">AI FILM & CREATIVE OPERATIONS</p>
               <h3>西影 · AI 创作运营</h3>
               <p>
@@ -294,24 +275,7 @@ function Portfolio() {
           </article>
 
           <article className="experience-item">
-            <span className="item-number">03</span>
-            <div className="experience-main">
-              <p className="item-category">ONE2X · MEDEO PRODUCT OPS</p>
-              <h3>One2X · AI 产品「Medeo」· 产品运营</h3>
-              <p>
-                负责海外用户增长与专题创作，参与内容策划、模版设计及社区运营。
-              </p>
-              <div className="tag-list">
-                <span>海外社媒</span>
-                <span>SEO</span>
-                <span>内容增长</span>
-              </div>
-            </div>
-            <span className="item-arrow">↗</span>
-          </article>
-
-          <article className="experience-item">
-            <span className="item-number">04</span>
+            <span className="item-number">02</span>
             <div className="experience-main">
               <p className="item-category">FILMMAKING & E-COMMERCE</p>
               <h3>MCN · 编导与电商内容</h3>
@@ -404,19 +368,6 @@ function Portfolio() {
           intro="从品牌路演、IP 形象到内容策划与项目申报，把想法落成可执行的方案。点击卡片查看详情。"
         >
           {PRODUCT_DOCS.map((work) => (
-            <ProjectCard key={work.slug} work={work} />
-          ))}
-        </ProjectCategory>
-      </section>
-
-      {/* PART 4：活动策划 */}
-      <section className="section events-section" id="events">
-        <ProjectCategory
-          part="04 // CONTENT & CAMPAIGN"
-          title={<>内容与<span>活动策划</span></>}
-          intro="从体验设计、内容机制到全域传播，让参与与转化发生在同一条路径上。"
-        >
-          {CONTENT_EVENTS.map((work) => (
             <ProjectCard key={work.slug} work={work} />
           ))}
         </ProjectCategory>
