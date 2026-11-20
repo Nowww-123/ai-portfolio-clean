@@ -28,64 +28,43 @@
 - Modify: `package.json:7-13`
 
 **Interfaces:**
-- Consumes: UTF-8 source files at `src/App.tsx`, `src/DetailPage.tsx`, and `src/works.ts`.
-- Produces: `npm run test:content`, a deterministic Node test command that fails while removed content is present and passes only when retained records and numbering are correct.
+- Consumes: A production build served at `http://127.0.0.1:4179/`.
+- Produces: `npm run test:content`, a browser-level Node test command that fails while removed content is rendered and passes only when retained records, numbering, and deleted-route behavior are correct.
 
-- [ ] **Step 1: Write the failing source-integrity test**
+- [ ] **Step 1: Write the failing browser-level content test**
+
+Create a Node test that builds the site, serves `dist` on port `4179`, renders the application with the installed Google Chrome binary in headless mode, and checks real DOM output. The test must cover:
 
 ```js
-import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import test from 'node:test'
+test('home renders only retained employment and project content', () => {
+  const home = renderPage('/')
 
-const sourceFiles = ['src/App.tsx', 'src/DetailPage.tsx', 'src/works.ts']
-const source = sourceFiles
-  .map((file) => readFileSync(file, 'utf8'))
-  .join('\n')
+  assert.doesNotMatch(home, /网易|NETEASE|One2X|ONE2X|Medeo|MEDEO/)
+  assert.doesNotMatch(home, /内容与活动|CONTENT &amp; CAMPAIGN|id="events"/)
 
-const forbidden = [
-  '网易',
-  'NETEASE',
-  'One2X',
-  'ONE2X',
-  'Medeo',
-  'MEDEO',
-  'ai-mv-workflow',
-  'CONTENT & CAMPAIGN',
-  'medeo-new-year-growth',
-  'qinling-postcard',
-  'content-operations',
-  'CONTENT_EVENTS',
-  'href="#events"',
-  'id="events"',
-]
+  const experiences = [
+    ...home.matchAll(/<article class="experience-item">([\s\S]*?)<\/article>/g),
+  ].map((match) => match[1])
+  assert.equal(experiences.length, 2)
+  assert.match(experiences[0], /item-number">01<\/span>[\s\S]*西影 · AI 创作运营/)
+  assert.match(experiences[1], /item-number">02<\/span>[\s\S]*MCN · 编导与电商内容/)
 
-test('removed portfolio content is absent from user-facing source', () => {
-  for (const term of forbidden) {
-    assert.equal(source.includes(term), false, `found removed term: ${term}`)
-  }
+  assert.match(home, /project-card__index">01 \/ 02<[\s\S]*《洄游笔记》/)
+  assert.match(home, /project-card__index">02 \/ 02<[\s\S]*《影谱》/)
 })
 
-test('required portfolio records and numbering remain intact', () => {
-  const app = readFileSync('src/App.tsx', 'utf8')
-  const works = readFileSync('src/works.ts', 'utf8')
+test('deleted project route is unavailable', () => {
+  assert.match(renderPage('/#/works/ai-mv-workflow'), /Project not found\./)
+})
 
-  const experienceEntries = [
-    ...app.matchAll(/<article className="experience-item">([\s\S]*?)<\/article>/g),
-  ].map((match) => match[1])
-  assert.equal(experienceEntries.length, 2)
-  assert.match(experienceEntries[0], /item-number">01/)
-  assert.match(experienceEntries[0], /西影 · AI 创作运营/)
-  assert.match(experienceEntries[1], /item-number">02/)
-  assert.match(experienceEntries[1], /MCN · 编导与电商内容/)
-  assert.match(works, /slug: 'huiyou-notes',[\s\S]*index: '01 \/ 02'/)
-  assert.match(works, /slug: 'filmspectrum',[\s\S]*index: '02 \/ 02'/)
-  assert.match(
-    works,
-    /ALL_DETAIL_WORKS: Work\[\] = \[\.\.\.AI_VIDEOS, \.\.\.VIBE_CODING, \.\.\.PRODUCT_DOCS\]/,
-  )
+test('retained detail navigation excludes the removed section', () => {
+  const detail = renderPage('/#/works/huiyou-notes')
+  assert.match(detail, /《洄游笔记》/)
+  assert.doesNotMatch(detail, /内容与活动|ai-mv-workflow/)
 })
 ```
+
+The helper uses `node:child_process` to run the production build and Chrome, a small read-only Node HTTP server for `dist`, `before`/`after` hooks for lifecycle management, and a temporary Chrome profile removed during teardown.
 
 - [ ] **Step 2: Add the test command**
 
@@ -97,7 +76,7 @@ Update `package.json` scripts to include:
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/copy-public.mjs",
     "lint": "eslint .",
-    "test:content": "node --test scripts/verify-pruned-content.test.mjs",
+    "test:content": "npm run build && node --test scripts/verify-pruned-content.test.mjs",
     "preview": "vite preview"
   }
 }
@@ -107,12 +86,12 @@ Update `package.json` scripts to include:
 
 Run: `npm run test:content`
 
-Expected: FAIL with at least `found removed term: 网易`; the retained-record test also fails because the current experience list contains four records.
+Expected: FAIL because the rendered home page still contains `网易` and four employment entries, and the deleted project route still renders a project page.
 
 - [ ] **Step 4: Commit the failing regression test**
 
 ```bash
-git add package.json scripts/verify-pruned-content.test.mjs
+git add package.json scripts/verify-pruned-content.test.mjs docs/superpowers/plans/2026-11-20-portfolio-content-pruning.md
 git commit -m "test: cover portfolio content pruning"
 ```
 
